@@ -8,7 +8,7 @@
         </div>
         <div class="col-md-6">
             <div class="input-group">
-                <input type="text" id="search" class="form-control" placeholder="Cari Artikel...">
+                <input type="text" id="search" class="form-control" placeholder="Ketikkan minimal 3 karakter untuk pencarian...">
                 <span class="input-group-text">
                     <i class="bi bi-search"></i>
                 </span>
@@ -85,7 +85,9 @@
     // event pencarian
     $("#search").on("keyup", function() {
         let keyword = $(this).val();
+        if(keyword.length >= 3 || keyword.length === 0){
         loadData(keyword);
+    }
     });
 </script>
 

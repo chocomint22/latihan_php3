@@ -16,15 +16,19 @@ $hasil = $stmt->get_result();
 
 $no = 1;
 while ($row = $hasil->fetch_assoc()) {
+    $judul = str_ireplace($keyword, '<span class="bg-danger-subtle">' . $keyword . '</span>', htmlspecialchars($row["judul"]));
+    $tanggal = str_ireplace($keyword, '<span class="bg-danger-subtle">' . $keyword . '</span>', htmlspecialchars($row["tanggal"]));
+    $username = str_ireplace($keyword, '<span class="bg-danger-subtle">' . $keyword . '</span>', htmlspecialchars($row["username"]));
+    $isi = str_ireplace($keyword, '<span class="bg-danger-subtle">' . $keyword . '</span>', htmlspecialchars($row["isi"]));
 ?> 												
     <tr>
         <td><?= $no++ ?></td>
         <td>
-            <strong><?= $row["judul"] ?></strong>
-            <br>pada : <?= $row["tanggal"] ?>
-            <br>oleh : <?= $row["username"] ?>
+            <?= $judul ?>
+            <br>pada : <?= $tanggal ?>
+            <br>oleh : <?= $username?>
         </td>
-        <td><?= $row["isi"] ?></td>
+        <td><?= $isi?></td>
         <td>
             <?php
             if ($row["gambar"] != '') {
@@ -34,7 +38,6 @@ while ($row = $hasil->fetch_assoc()) {
                                     }
                                 ?>
                             </td>
-                            <td>
                                 <td>
                                     <a href="#" title="edit" class="badge rounded-pill text-bg-success" data-bs-toggle="modal" data-bs-target="#modalEdit<?= $row["id"] ?>"><i class="bi bi-pencil"></i></a>
                                     <a href="#" title="delete" class="badge rounded-pill text-bg-danger" data-bs-toggle="modal" data-bs-target="#modalHapus<?= $row["id"] ?>"><i class="bi bi-x-circle"></i></a>
@@ -110,7 +113,6 @@ while ($row = $hasil->fetch_assoc()) {
                                 </div>
                                 <!-- Akhir Modal Hapus -->
                                 </td>
-                            </td>
                         </tr>
                     <?php
                     }
